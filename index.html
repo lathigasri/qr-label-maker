@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QR Label Maker — Instant QR Code Generator</title>
+<meta name="description" content="Turn any link or text into a clean, scannable QR code label. Free, instant, no sign-up, no upload." />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%2314130F'/%3E%3Crect x='18' y='18' width='26' height='26' fill='%23F7F3E8'/%3E%3Crect x='56' y='18' width='26' height='26' fill='%23F7F3E8'/%3E%3Crect x='18' y='56' width='26' height='26' fill='%23F7F3E8'/%3E%3Crect x='62' y='62' width='14' height='14' fill='%23FF4631'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wordmark">QR <span class="slash">//</span> LABEL&nbsp;MAKER</div>
+  <div class="topbar-meta">FREE&nbsp;·&nbsp;INSTANT&nbsp;·&nbsp;NO&nbsp;SIGN-UP</div>
+</header>
+
+<main class="stage">
+
+  <section class="console" aria-label="QR code settings">
+    <span class="reg-mark reg-tl" aria-hidden="true"></span>
+    <span class="reg-mark reg-br" aria-hidden="true"></span>
+
+    <p class="eyebrow">01 — CONTENT</p>
+    <h1 class="headline">Type a link.<br />Print a label<br />you can scan.</h1>
+    <p class="sub">Paste a URL, a Wi-Fi password, a UPI ID, anything. It turns into a QR code as you type — nothing leaves your browser.</p>
+
+    <label class="field-label" for="qr-input">LINK OR TEXT</label>
+    <textarea id="qr-input" rows="3" autocomplete="off" spellcheck="false" placeholder="https://your-link.com or any text">https://digitalheroesco.com</textarea>
+    <div class="char-row">
+      <span id="char-count">0 characters</span>
+      <span id="capacity-warning" class="capacity-warning" hidden>too long for a reliable scan — shorten it</span>
+    </div>
+
+    <p class="eyebrow">02 — SIZE</p>
+    <div class="chip-group" role="group" aria-label="QR size">
+      <button type="button" class="chip" data-size="200">SMALL</button>
+      <button type="button" class="chip is-active" data-size="320">MEDIUM</button>
+      <button type="button" class="chip" data-size="440">LARGE</button>
+    </div>
+
+    <p class="eyebrow">03 — DURABILITY</p>
+    <div class="chip-group" role="group" aria-label="Error correction level">
+      <button type="button" class="chip is-active" data-level="M">STANDARD</button>
+      <button type="button" class="chip" data-level="H">EXTRA-DURABLE</button>
+    </div>
+    <p class="hint">Extra-durable survives scratches, smudges and creases — good for printed stickers.</p>
+
+    <p class="eyebrow">04 — INK</p>
+    <div class="swatch-row" role="group" aria-label="Color preset">
+      <button type="button" class="swatch is-active" data-dark="#1C1B17" data-light="#F7F3E8" style="--sw-dark:#1C1B17;--sw-light:#F7F3E8" aria-label="Ink on paper"></button>
+      <button type="button" class="swatch" data-dark="#14130F" data-light="#FFFFFF" style="--sw-dark:#14130F;--sw-light:#FFFFFF" aria-label="Black on white"></button>
+      <button type="button" class="swatch" data-dark="#FF4631" data-light="#1C1B17" style="--sw-dark:#FF4631;--sw-light:#1C1B17" aria-label="Scan red on charcoal"></button>
+      <button type="button" class="swatch" data-dark="#1C1B17" data-light="#FFD23F" style="--sw-dark:#1C1B17;--sw-light:#FFD23F" aria-label="Ink on caution yellow"></button>
+    </div>
+  </section>
+
+  <section class="label-bay" aria-label="QR code preview">
+    <div class="label" id="label">
+      <div class="perf" aria-hidden="true"></div>
+      <div class="scan-line" id="scan-line" aria-hidden="true"></div>
+      <div class="qr-wrap">
+        <p class="empty-state" id="empty-state" hidden>Type something on the left<br />to print your label</p>
+        <div id="qrcode" aria-live="polite"></div>
+      </div>
+      <p class="label-caption" id="label-caption">digitalheroesco.com</p>
+    </div>
+
+    <button type="button" class="btn-primary" id="download-btn">↓ DOWNLOAD PNG</button>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <a class="dh-button" href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer">Built for Digital Heroes</a>
+  <div class="credit">
+    <span class="credit-name">Lathiga Sri</span>
+    <a class="credit-email" href="mailto:lathigasri2006@gmail.com">lathigasri2006@gmail.com</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
